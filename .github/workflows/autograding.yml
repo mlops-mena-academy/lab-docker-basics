@@ -1,0 +1,13 @@
+name: Autograding
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grade:
+    if: github.repository != 'mlops-mena-academy/lab-docker-basics'
+    uses: mlops-mena-academy/lab-docker-basics/.github/workflows/grade.yml@main

@@ -1,0 +1,23 @@
+name: Grade
+
+# Reusable: student repositories call this file. Nothing here uses secrets.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the official grader
+        run: |
+          # Always grade with the template's grader, whatever the student changed.
+          git clone --depth 1 https://github.com/mlops-mena-academy/lab-docker-basics.git "$RUNNER_TEMP/official"
+          cp "$RUNNER_TEMP/official/app.py" ./app.py
+      - name: Run the checks
+        run: bash "$RUNNER_TEMP/official/tests/grade.sh"
