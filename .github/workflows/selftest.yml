@@ -13,11 +13,11 @@ jobs:
   solution-passes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cp tests/solution/Dockerfile Dockerfile && bash tests/grade.sh
   starter-fails:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           if bash tests/grade.sh; then echo "starter must not pass"; exit 1; fi
