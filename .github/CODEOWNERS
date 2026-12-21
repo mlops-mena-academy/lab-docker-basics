@@ -1,0 +1,4 @@
+# The grader and workflows decide who passes the lab: changes need the owner.
+* @ayanasser
+/.github/ @ayanasser
+/tests/ @ayanasser
